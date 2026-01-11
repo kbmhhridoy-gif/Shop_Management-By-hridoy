@@ -1,106 +1,70 @@
 {
   "pages": {
-    "/_not-found/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/app/_not-found/page-287bc756ff0fac8a.js"
+    "/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/page.js"
     ],
     "/layout": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/css/b4471a5e392b7a59.css",
-      "static/chunks/app/layout-f85ba8f5f91d74f7.js"
-    ],
-    "/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/app/page-6b7dd63af3dd45de.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/css/app/layout.css",
+      "static/chunks/app/layout.js"
     ],
     "/login/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/app/login/page-98be0d0faf7fcdca.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/login/page.js"
     ],
     "/(dashboard)/dashboard/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/102-8fcf1c1a171e0374.js",
-      "static/chunks/app/(dashboard)/dashboard/page-fea5f38a534fbf91.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(dashboard)/dashboard/page.js"
     ],
     "/(dashboard)/layout": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/747-c736f95982405af6.js",
-      "static/chunks/app/(dashboard)/layout-5deb5eac7b4be8cc.js"
-    ],
-    "/(dashboard)/employees/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/app/(dashboard)/employees/page-fccd3945d5a6702f.js"
-    ],
-    "/(dashboard)/deposits/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/app/(dashboard)/deposits/page-29c63ea30306b76c.js"
-    ],
-    "/(dashboard)/expenses/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/app/(dashboard)/expenses/page-76d6483c17d88683.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(dashboard)/layout.js"
     ],
     "/(dashboard)/inventory/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/app/(dashboard)/inventory/page-4212913134afed29.js"
-    ],
-    "/(dashboard)/reports/profit-loss/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/app/(dashboard)/reports/profit-loss/page-69ac28d66952ed9d.js"
-    ],
-    "/(dashboard)/salary/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/app/(dashboard)/salary/page-8fc81a315d3c71f1.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(dashboard)/inventory/page.js"
     ],
     "/(dashboard)/sales/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/app/(dashboard)/sales/page-51c993a568d995f0.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(dashboard)/sales/page.js"
+    ],
+    "/(dashboard)/deposits/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(dashboard)/deposits/page.js"
+    ],
+    "/(dashboard)/salary/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(dashboard)/salary/page.js"
+    ],
+    "/(dashboard)/employees/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(dashboard)/employees/page.js"
     ],
     "/(dashboard)/reports/page": [
-      "static/chunks/webpack-7a8b3560ab020ae1.js",
-      "static/chunks/fd9d1056-04aecb20d4e2d9b7.js",
-      "static/chunks/117-1cfa934bba9a9a32.js",
-      "static/chunks/main-app-422d0e124c42e5ca.js",
-      "static/chunks/747-c736f95982405af6.js",
-      "static/chunks/app/(dashboard)/reports/page-d51c46cdd8ac449b.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(dashboard)/reports/page.js"
+    ],
+    "/(dashboard)/reports/profit-loss/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(dashboard)/reports/profit-loss/page.js"
+    ],
+    "/_not-found/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/_not-found/page.js"
     ]
   }
 }
