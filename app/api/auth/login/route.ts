@@ -73,13 +73,13 @@ export async function POST(request: NextRequest) {
       },
     })
 
-    // UPDATE THIS SECTION CAREFULLY:
+    // Set cookie with proper security settings
     response.cookies.set('token', token, {
       httpOnly: true,
-      secure: false, // Set to FALSE for localhost development
+      secure: process.env.NODE_ENV === 'production', // TRUE in production for HTTPS
       sameSite: 'lax',
-      maxAge: 60 * 60 * 24 * 7,
-      path: '/', // This ensures the cookie is available on /dashboard
+      maxAge: 60 * 60 * 24 * 7, // 7 days
+      path: '/', // Available site-wide
     })
 
     return response

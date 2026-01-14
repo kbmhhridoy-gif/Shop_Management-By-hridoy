@@ -1,97 +1,103 @@
-'use client';
+'use client'
 
-import { useEffect, useState } from 'react';
-import { Plus, Calendar, Wallet } from 'lucide-react';
+import { useEffect, useState } from 'react'
+import { Plus, Calendar, Wallet } from 'lucide-react'
 
 interface Deposit {
-  id: number;
-  date: string;
-  amount: string;
-  method: string;
-  source: string;
-  note: string;
-  created_by_name: string;
+  id: number
+  date: string
+  amount: string
+  method: string
+  source: string
+  note: string
+  created_by_name: string
 }
 
 export default function DepositsPage() {
-  const [deposits, setDeposits] = useState<Deposit[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [showModal, setShowModal] = useState(false);
+  const [deposits, setDeposits] = useState<Deposit[]>([])
+  const [loading, setLoading] = useState(true)
+  const [showModal, setShowModal] = useState(false)
   const [dateRange, setDateRange] = useState({
     startDate: new Date(new Date().setDate(1)).toISOString().split('T')[0],
     endDate: new Date().toISOString().split('T')[0],
-  });
-  
+  })
+
   const [formData, setFormData] = useState({
     date: new Date().toISOString().split('T')[0],
     amount: '',
     method: 'cash',
     source: '',
     note: '',
-  });
+  })
 
   useEffect(() => {
-    fetchDeposits();
-  }, [dateRange]);
+    fetchDeposits()
+  }, [dateRange])
 
   const fetchDeposits = async () => {
     try {
       const res = await fetch(
         `/api/deposits?startDate=${dateRange.startDate}&endDate=${dateRange.endDate}`
-      );
-      const data = await res.json();
-      
+      )
+      const data = await res.json()
+
       if (!res.ok) {
-        console.error('Failed to fetch deposits:', data.error || 'Unknown error');
-        setDeposits([]);
-        return;
+        console.error(
+          'Failed to fetch deposits:',
+          data.error || 'Unknown error'
+        )
+        setDeposits([])
+        return
       }
-      
-      setDeposits(Array.isArray(data.deposits) ? data.deposits : []);
+
+      setDeposits(Array.isArray(data.deposits) ? data.deposits : [])
     } catch (error) {
-      console.error('Failed to fetch deposits:', error);
-      setDeposits([]);
+      console.error('Failed to fetch deposits:', error)
+      setDeposits([])
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
+    e.preventDefault()
+
     try {
       const res = await fetch('/api/deposits', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
-      });
+      })
 
       if (res.ok) {
-        setShowModal(false);
+        setShowModal(false)
         setFormData({
           date: new Date().toISOString().split('T')[0],
           amount: '',
           method: 'cash',
           source: '',
           note: '',
-        });
-        fetchDeposits();
+        })
+        fetchDeposits()
       } else {
-        const data = await res.json();
-        alert(data.error || 'Failed to create deposit');
+        const data = await res.json()
+        alert(data.error || 'Failed to create deposit')
       }
     } catch (error) {
-      console.error('Failed to create deposit:', error);
-      alert('Failed to create deposit');
+      console.error('Failed to create deposit:', error)
+      alert('Failed to create deposit')
     }
-  };
-
-  if (loading) {
-    return <div className="text-center py-12">Loading...</div>;
   }
 
-  const safeDeposits = Array.isArray(deposits) ? deposits : [];
-  const totalDeposits = safeDeposits.reduce((sum, deposit) => sum + parseFloat(deposit.amount), 0);
+  if (loading) {
+    return <div className="text-center py-12">Loading...</div>
+  }
+
+  const safeDeposits = Array.isArray(deposits) ? deposits : []
+  const totalDeposits = safeDeposits.reduce(
+    (sum, deposit) => sum + parseFloat(deposit.amount),
+    0
+  )
 
   return (
     <div className="space-y-6">
@@ -99,7 +105,8 @@ export default function DepositsPage() {
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Deposits</h1>
           <p className="text-gray-600 mt-1">
-            {safeDeposits.length} deposits • ৳{totalDeposits.toLocaleString()} total
+            {safeDeposits.length} deposits • ৳{totalDeposits.toLocaleString()}{' '}
+            total
           </p>
         </div>
         <button
@@ -117,14 +124,18 @@ export default function DepositsPage() {
           <input
             type="date"
             value={dateRange.startDate}
-            onChange={(e) => setDateRange({ ...dateRange, startDate: e.target.value })}
+            onChange={(e) =>
+              setDateRange({ ...dateRange, startDate: e.target.value })
+            }
             className="px-3 py-2 border border-gray-300 rounded-lg"
           />
           <span className="text-gray-600">to</span>
           <input
             type="date"
             value={dateRange.endDate}
-            onChange={(e) => setDateRange({ ...dateRange, endDate: e.target.value })}
+            onChange={(e) =>
+              setDateRange({ ...dateRange, endDate: e.target.value })
+            }
             className="px-3 py-2 border border-gray-300 rounded-lg"
           />
         </div>
@@ -135,12 +146,24 @@ export default function DepositsPage() {
           <table className="w-full">
             <thead className="bg-gray-50 border-b">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Method</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Source</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Note</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">By</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Date
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Amount
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Method
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Source
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Note
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  By
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
@@ -157,9 +180,15 @@ export default function DepositsPage() {
                       {deposit.method}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-gray-600">{deposit.source || '-'}</td>
-                  <td className="px-6 py-4 text-gray-600">{deposit.note || '-'}</td>
-                  <td className="px-6 py-4 text-gray-600">{deposit.created_by_name || '-'}</td>
+                  <td className="px-6 py-4 text-gray-600">
+                    {deposit.source || '-'}
+                  </td>
+                  <td className="px-6 py-4 text-gray-600">
+                    {deposit.note || '-'}
+                  </td>
+                  <td className="px-6 py-4 text-gray-600">
+                    {deposit.created_by_name || '-'}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -174,20 +203,28 @@ export default function DepositsPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Date
+                  </label>
                   <input
                     type="date"
                     value={formData.date}
-                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, date: e.target.value })
+                    }
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Method</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Method
+                  </label>
                   <select
                     value={formData.method}
-                    onChange={(e) => setFormData({ ...formData, method: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, method: e.target.value })
+                    }
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                   >
                     <option value="cash">Cash</option>
@@ -199,12 +236,16 @@ export default function DepositsPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Amount</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Amount
+                </label>
                 <input
                   type="number"
                   step="0.01"
                   value={formData.amount}
-                  onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, amount: e.target.value })
+                  }
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                   placeholder="0.00"
                   required
@@ -212,21 +253,29 @@ export default function DepositsPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Source (Optional)</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Source (Optional)
+                </label>
                 <input
                   type="text"
                   value={formData.source}
-                  onChange={(e) => setFormData({ ...formData, source: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, source: e.target.value })
+                  }
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                   placeholder="e.g., Bank Account, Cash Register"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Note (Optional)</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Note (Optional)
+                </label>
                 <textarea
                   value={formData.note}
-                  onChange={(e) => setFormData({ ...formData, note: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, note: e.target.value })
+                  }
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                   rows={3}
                   placeholder="Additional notes..."
@@ -253,5 +302,5 @@ export default function DepositsPage() {
         </div>
       )}
     </div>
-  );
+  )
 }
